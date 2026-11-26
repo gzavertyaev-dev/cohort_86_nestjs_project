@@ -26,7 +26,7 @@ class Policy {
   holder: User;
   @ManyToOne((): typeof User => User, { nullable: false })
   agent: User;
-  @ManyToMany((): typeof Car => Car)
+  @ManyToMany((): typeof Car => Car, {eager: true})
   @JoinTable({
     name: 'policies_cars',
     joinColumn: { name: 'policies_id', referencedColumnName: 'id' },

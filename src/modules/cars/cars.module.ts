@@ -6,8 +6,10 @@ import CarsService from './cars.service.js';
 import { UsersModule } from '../users/users.module.js';
 import { Car } from './cars.entity.js';
 import { CarsMapper } from './dto/cars.mappers.js';
+import CarsController from './cars.controller.js';
 
 @Module({
+  controllers: [CarsController],
   imports: [TypeOrmModule.forFeature([Car]), UsersModule],
   providers: [CarsService, CarsRepository, CarsMapper],
   exports: [CarsService, CarsMapper],
