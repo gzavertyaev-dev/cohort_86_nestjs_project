@@ -72,7 +72,7 @@ class CarsController {
   }
 
   // Добавть owner для active car
-  @Put(':carid/set-owner/:userId')
+  @Put(':carId/set-owner/:userId')
   @HttpCode(HttpStatus.NO_CONTENT)
   async setOwnerToActiveCarRequest(
     @Param('carId', ParseIntPipe) carId: number,
