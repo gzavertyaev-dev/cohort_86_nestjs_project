@@ -33,6 +33,11 @@ class UserRepository {
   async deleteById(id: number): Promise<void> {
     await this.repository.delete(id);
   }
+
+  // Проверяет существует ли пользователь под переданным в качестве аргумента email
+  async checkIsEmailExists(email: string): Promise<boolean> {
+    return this.repository.existsBy({ email });
+  }
 }
 
 export { UserRepository };
