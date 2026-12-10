@@ -30,12 +30,14 @@ class UsersService {
       throw new EntitySaveException('User', 'email');
     }
 
-    const entity: User = this.mapper.mapDtoToEntity(userSaveDto);
-    entity.role = ROLE.CLIENT;
-    entity.active = true;
+    const entity: User = await this.mapper.mapDtoToEntity(userSaveDto);
 
     await this.repository.save(entity);
     return this.mapper.mapEntityToDto(entity);
+  }
+
+  async getUserByEmail(email: string): Promise<User | null> {
+    return this.repository.findByEmail(email);
   }
 
   async getAllActiveUsers(): Promise<UserDto[]> {

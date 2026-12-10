@@ -29,6 +29,11 @@ class UserRepository {
     return this.repository.findOneBy({ id });
   }
 
+  // Найти user по email
+  async findByEmail(email: string): Promise<User | null> {
+    return this.repository.findOneBy({ email });
+  }
+
   // Удалить user по id
   async deleteById(id: number): Promise<void> {
     await this.repository.delete(id);
